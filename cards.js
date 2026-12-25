@@ -23,6 +23,14 @@ function persona(S, peak) {
   return ['Quiet Scroller', 'You see everything and say very little.'];
 }
 
+// The numbers on the shareable picture. No other accounts and no chat names.
+function summary(S) {
+  const L = S.likes, [title, line] = persona(S);
+  return { site: 'Instagram Wrapped', who: '@' + S.username, when: String(S.to.getFullYear()), title: `The ${hour(L.hours.indexOf(Math.max(...L.hours)))} ${title}`, line, link: 'github.com/developer-pritam/instagram-wrapped',
+    stats: [[fmt(L.total), 'likes'], [fmt(S.dm.total), 'DMs'], [fmt(L.streak.length), 'day like streak'], [fmt(S.stories.total), 'stories'], [fmt(S.comments.total), 'comments'], [fmt(S.saves.total), 'saves']],
+    chart: { label: 'Likes by hour', list: L.hours.map((n, i) => ({ n, label: i % 6 ? '' : hour(i) })) } };
+}
+
 function buildCards(S) {
   const L = S.likes, M = S.dm, year = S.to.getFullYear(), out = [];
   const span = Math.max(1, Math.round((S.to - S.from) / 864e5) + 1);
@@ -56,7 +64,7 @@ function buildCards(S) {
   if (S.saves.collections.length > 1) add('paper', 'Saves', { tick: S.saves.collections.map(c => c[0]).join(' ✦ ') + ' ✦', hd: `<h2>${plural(S.saves.total, 'save')} for <em>later.</em></h2>`, viz: rows(S.saves.collections, S.saves.collections.map(c => c[0])), small: 1, ft: 'Your collections, by size.' });
   const [title, line] = persona(S);
   add('tomato', `Your ${year} Instagram persona`, { cls: 's-end', tick: `That's a wrap ✦ ${year} ✦`, hd: `<h2>The ${hour(peakHour)} ${title}</h2><p class="rv">${line}</p>`,
-    viz: `<div class="tiles">${tile(fmt(L.total), 'likes', 1, 'pop')}${tile(fmt(M.total), 'DMs', 1, 'pop')}${tile(fmt(S.stories.total), 'stories', 0, 'pop')}${tile(fmt(L.streak.length), 'day like streak', 0, 'pop')}</div>`, end: '<button class="cta again" id="again">Watch again</button>' });
+    viz: `<div class="tiles">${tile(fmt(L.total), 'likes', 1, 'pop')}${tile(fmt(M.total), 'DMs', 1, 'pop')}${tile(fmt(S.stories.total), 'stories', 0, 'pop')}${tile(fmt(L.streak.length), 'day like streak', 0, 'pop')}</div>` });
   return out.join('');
 }
 
