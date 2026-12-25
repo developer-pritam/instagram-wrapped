@@ -26,7 +26,7 @@ function persona(S, peak) {
 // The numbers on the shareable picture. No other accounts and no chat names.
 function summary(S) {
   const L = S.likes, [title, line] = persona(S);
-  return { site: 'Instagram Wrapped', who: '@' + S.username, when: String(S.to.getFullYear()), title: `The ${hour(L.hours.indexOf(Math.max(...L.hours)))} ${title}`, line, link: 'github.com/developer-pritam/instagram-wrapped',
+  return { site: 'Instagram Wrapped', who: '@' + S.username, when: String(S.to.getFullYear()), title: `The ${hour(L.hours.indexOf(Math.max(...L.hours)))} ${title}`, line, link: 'developerpritam.in/instagram-wrapped',
     stats: [[fmt(L.total), 'likes'], [fmt(S.dm.total), 'DMs'], [fmt(L.streak.length), 'day like streak'], [fmt(S.stories.total), 'stories'], [fmt(S.comments.total), 'comments'], [fmt(S.saves.total), 'saves']],
     chart: { label: 'Likes by hour', list: L.hours.map((n, i) => ({ n, label: i % 6 ? '' : hour(i) })) } };
 }
